@@ -1,12 +1,12 @@
 Summary:	Tk Standard Library
 Summary(pl.UTF-8):	Biblioteka standardowa Tk
 Name:		tklib
-Version:	0.5
-Release:	3
+Version:	0.9
+Release:	1
 License:	BSD
 Group:		Development/Languages/Tcl
 Source0:	http://downloads.sourceforge.net/tcllib/%{name}-%{version}.tar.gz
-# Source0-md5:	c8b84f3eb4dafbd4e5818e29d408faea
+# Source0-md5:	650a65b431987eb1afc4481d91b9cf0f
 URL:		http://tcllib.sourceforge.net/
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -14,10 +14,11 @@ BuildRequires:	tcl
 BuildRequires:	tcllib
 BuildRequires:	tk
 Requires:	tcllib
+Requires:	tk
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
-%define		majorver	0.5
+%define		majorver	0.9
 
 %description
 Tklib, the Tk Standard Library is a collection of Tcl packages that
@@ -63,17 +64,25 @@ mv $RPM_BUILD_ROOT%{_libdir}/%{name}%{majorver} $RPM_BUILD_ROOT%{_prefix}/lib/%{
 
 cp -a examples/* $RPM_BUILD_ROOT%{_examplesdir}/%{name}-%{version}
 
+%{__sed} -i '1s|^#![[:space:]]*/usr/bin/env tclsh$|#!%{__tclsh}|' \
+	$RPM_BUILD_ROOT%{_bindir}/* \
+	$(grep -rlE '^#![[:space:]]*/usr/bin/env tclsh$' $RPM_BUILD_ROOT%{_examplesdir}/%{name}-%{version})
+
 %clean
 rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc ChangeLog DESCRIPTION.txt README README-0.4.txt license.terms
+%doc ChangeLog DESCRIPTION.txt README license.terms
+%attr(755,root,root) %{_bindir}/bitmap-editor
+%attr(755,root,root) %{_bindir}/diagram-viewer
+%attr(755,root,root) %{_bindir}/shtmlview
 %dir %{_prefix}/lib/%{name}%{majorver}
 %{_prefix}/lib/%{name}%{majorver}/pkgIndex.tcl
 %{_prefix}/lib/%{name}%{majorver}/autoscroll
 %{_prefix}/lib/%{name}%{majorver}/canvas
 %{_prefix}/lib/%{name}%{majorver}/chatwidget
+%{_prefix}/lib/%{name}%{majorver}/controlwidget
 %{_prefix}/lib/%{name}%{majorver}/crosshair
 %{_prefix}/lib/%{name}%{majorver}/ctext
 %{_prefix}/lib/%{name}%{majorver}/cursor
@@ -84,14 +93,27 @@ rm -rf $RPM_BUILD_ROOT
 %{_prefix}/lib/%{name}%{majorver}/ico
 %{_prefix}/lib/%{name}%{majorver}/ipentry
 %{_prefix}/lib/%{name}%{majorver}/khim
+%{_prefix}/lib/%{name}%{majorver}/map
+%{_prefix}/lib/%{name}%{majorver}/mentry
+%{_prefix}/lib/%{name}%{majorver}/menubar
+%{_prefix}/lib/%{name}%{majorver}/notifywindow
 %{_prefix}/lib/%{name}%{majorver}/ntext
+%{_prefix}/lib/%{name}%{majorver}/persistentSelection
 %{_prefix}/lib/%{name}%{majorver}/plotchart
+%{_prefix}/lib/%{name}%{majorver}/scrollutil
+%{_prefix}/lib/%{name}%{majorver}/shtmlview
 %{_prefix}/lib/%{name}%{majorver}/style
 %{_prefix}/lib/%{name}%{majorver}/swaplist
 %{_prefix}/lib/%{name}%{majorver}/tablelist
+%{_prefix}/lib/%{name}%{majorver}/text
 %{_prefix}/lib/%{name}%{majorver}/tkpiechart
 %{_prefix}/lib/%{name}%{majorver}/tooltip
+%{_prefix}/lib/%{name}%{majorver}/treeview
+%{_prefix}/lib/%{name}%{majorver}/wcb
 %{_prefix}/lib/%{name}%{majorver}/widget
+%{_prefix}/lib/%{name}%{majorver}/widgetl
+%{_prefix}/lib/%{name}%{majorver}/widgetPlus
+%{_prefix}/lib/%{name}%{majorver}/widgetv
 %{_mandir}/mann/*.n*
 
 %files demo
